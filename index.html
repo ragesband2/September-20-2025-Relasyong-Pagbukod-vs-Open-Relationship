@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relasyong Pagbubukod vs Open Relationship</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #d32f2f;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-bottom: 40px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border: 1px solid #ddd;
+            transition: all 0.3s ease;
+        }
+
+        th {
+            background-color: #e57373;
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+
+        .clickable {
+            cursor: pointer;
+            position: relative;
+        }
+
+        .clickable:hover {
+            transform: scale(1.02);
+        }
+
+        .image-display {
+            display: none;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .image-display img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .text-content {
+            margin-top: 20px;
+            padding: 20px;
+            background: #fff3e0;
+            border-radius: 10px;
+            border-left: 5px solid #ff9800;
+            display: none;
+        }
+
+        @keyframes colorShift {
+            0% { filter: hue-rotate(0deg); }
+            50% { filter: hue-rotate(180deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        .color-shift {
+            animation: colorShift 2s ease infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { 
+                box-shadow: 0 0 5px #ffeb3b;
+                color: #ff5722;
+            }
+            50% { 
+                box-shadow: 0 0 20px #ff9800, 0 0 30px #ff5722;
+                color: #ff5722;
+            }
+        }
+
+        .glow-effect {
+            animation: glow 2s ease infinite;
+        }
+
+        .voice-button {
+            background: #673ab7;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .voice-button:hover {
+            background: #512da8;
+            transform: translateY(-2px);
+        }
+
+        .explanation {
+            background: #e8f5e8;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 4px solid #4caf50;
+        }
+
+        @media (max-width: 768px) {
+            table {
+                font-size: 14px;
+            }
+            
+            th, td {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Relasyong Pagbukod vs Open Relationship</h1>
+        
+        <div class="table-container">
+            <table id="relationshipTable">
+                <thead>
+                    <tr>
+                        <th>Pangalan ng Era</th>
+                        <th>Mga Dahilan Bakit Hindi Gusto</th>
+                        <th>Gusto sa Open Relationship</th>
+                        <th>Aksyon</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="clickable" data-type="monogamy">
+                        <td><strong>Era ng Monogamy</strong></td>
+                        <td>Hindi nakakatuwa ang pagiging eksklusibo. Mahirap na ang lalaki lamang ang manligaw habang ang babae ayaw.</td>
+                        <td>Gusto kong magkaroon ng opsyon. Hindi ko alam kung tatagal ang relasyon.</td>
+                        <td>Klik dito para makita ang detalye</td>
+                    </tr>
+                    
+                    <tr class="clickable" data-type="bigamy">
+                        <td><strong>Era ng Bigamy</strong></td>
+                        <td>Nakakainis na ang babae ayaw magpaligaw pero gusto lang ng sex. Dapat polygamy na agad!</td>
+                        <td>Gusto kong magkaroon ng maraming kaibigan na pwedeng maging partner.</td>
+                        <td>Klik dito para makita ang detalye</td>
+                    </tr>
+                    
+                    <tr class="clickable" data-type="ex-era">
+                        <td><strong>Era ng Ex</strong></td>
+                        <td>Nakakasakit na ang mga ex na nagpapadami ng problema. Hindi ko na sila pinapansin.</td>
+                        <td>Gusto kong damihin ang mga crush para mayroon akong backup.</td>
+                        <td>Klik dito para makita ang detalye</td>
+                    </tr>
+                    
+                    <tr class="clickable" data-type="open-benefits">
+                        <td><strong>Mga Benepisyo ng Open Relationship</strong></td>
+                        <td>Wala - ito ang solusyon!</td>
+                        <td>Malaya kang magdesisyon kung sino ang iyong pipiliin. Walang pagsisisi.</td>
+                        <td>Klik dito para makita ang detalye</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="imageDisplay" class="image-display"></div>
+        <div id="textContent" class="text-content"></div>
+        
+        <div class="explanation">
+            <p><strong>Tala:</strong> Ang open relationship ay hindi lamang tungkol sa sex, kundi sa pagbibigay ng kalayaan sa bawat indibidwal na magdesisyon tungkol sa kanilang emosyonal at pisikal na mga kaugnayan.</p>
+        </div>
+    </div>
+
+    <script>
+        const speechSynthesis = window.speechSynthesis;
+        let currentUtterance = null;
+
+        // Table click handler
+        document.getElementById('relationshipTable').addEventListener('click', function(e) {
+            if (!e.target.closest('.clickable')) return;
+            
+            const row = e.target.closest('tr');
+            const type = row.dataset.type;
+            
+            // Hide previous content
+            document.getElementById('imageDisplay').style.display = 'none';
+            document.getElementById('textContent').style.display = 'none';
+            
+            // Show image
+            showImage(type);
+            
+            // Show text with effects
+            setTimeout(() => showText(type), 500);
+            
+            // Start voiceover after text appears
+            setTimeout(() => speakText(type), 1500);
+        });
+
+        function showImage(type) {
+            const imageContainer = document.getElementById('imageDisplay');
+            let imageUrl = '';
+            let altText = '';
+            
+            switch(type) {
+                case 'monogamy':
+                    imageUrl = 'https://picsum.photos/seed/monogamy/400/300.jpg';
+                    altText = 'Monogamous Relationship';
+                    break;
+                case 'bigamy':
+                    imageUrl = 'https://picsum.photos/seed/bigamy/400/300.jpg';
+                    altText = 'Multiple Relationships';
+                    break;
+                case 'ex-era':
+                    imageUrl = 'https://picsum.photos/seed/exrelationships/400/300.jpg';
+                    altText = 'Ex Relationships';
+                    break;
+                case 'open-benefits':
+                    imageUrl = 'https://picsum.photos/seed/openbenefits/400/300.jpg';
+                    altText = 'Open Relationship Benefits';
+                    break;
+            }
+            
+            imageContainer.innerHTML = `<img src="${imageUrl}" alt="${altText}">`;
+            imageContainer.style.display = 'block';
+            
+            // Add color shift effect
+            const img = imageContainer.querySelector('img');
+            img.classList.add('color-shift');
+            
+            setTimeout(() => {
+                img.classList.remove('color-shift');
+                img.classList.add('glow-effect');
+            }, 2000);
+        }
+
+        function showText(type) {
+            const textContainer = document.getElementById('textContent');
+            let content = '';
+            
+            switch(type) {
+                case 'monogamy':
+                    content = `
+                        <h3>Era ng Monogamy</h3>
+                        <p>Sa era ng monogamy, ang isang tao lamang ang puwedeng maging partner mo. Ngunit minsan, hindi mo alam kung tatagal ang relasyon na ito. Kung ang puso mo ay wala sa relasyon, mas madali kang makakamove on.</p>
+                        <button class="voice-button" onclick="speakText('monogamy')">Ibasa ng Boses</button>
+                    `;
+                    break;
+                case 'bigamy':
+                    content = `
+                        <h3>Era ng Bigamy</h3>
+                        <p>Sa era ng bigamy, ang ilang mga tao ay may dalawang partner. Ngunit sa ating panahon, ito ay ilegal. Sa halip, ang open relationship ay nagbibigay ng kalayaan upang magkaroon ka ng maraming kaibigan na pwedeng maging partner.</p>
+                        <button class="voice-button" onclick="speakText('bigamy')">Ibasa ng Boses</button>
+                    `;
+                    break;
+                case 'ex-era':
+                    content = `
+                        <h3>Era ng Ex</h3>
+                        <p>Sa era ng ex, ang mga dating relasyon ay maaaring maging sanhi ng sakit. Ngunit sa open relationship, ikaw ang may kontrol. Ikaw ang magdedesisyon kung sino ang iyong pipiliin at kailan.</p>
+                        <button class="voice-button" onclick="speakText('ex-era')">Ibasa ng Boses</button>
+                    `;
+                    break;
+                case 'open-benefits':
+                    content = `
+                        <h3>Mga Benepisyo ng Open Relationship</h3>
+                        <ul>
+                            <li>Malaya kang magdesisyon tungkol sa iyong mga kaugnayan</li>
+                            <li>Walang pagsisisi sa mga desisyon mo</li>
+                            <li>Mas malaking network ng suporta</li>
+                            <li>Mas malaking oportunidad para sa personal na paglago</li>
+                        </ul>
+                        <button class="voice-button" onclick="speakText('open-benefits')">Ibasa ng Boses</button>
+                    `;
+                    break;
+            }
+            
+            textContainer.innerHTML = content;
+            textContainer.style.display = 'block';
+        }
+
+        function speakText(type) {
+            if (currentUtterance) {
+                speechSynthesis.cancel();
+            }
+            
+            let textToSpeak = '';
+            
+            switch(type) {
+                case 'monogamy':
+                    textToSpeak = 'Sa era ng monogamy, ang isang tao lamang ang puwedeng maging partner mo. Ngunit minsan, hindi mo alam kung tatagal ang relasyon na ito. Kung ang puso mo ay wala sa relasyon, mas madali kang makakamove on.';
+                    break;
+                case 'bigamy':
+                    textToSpeak = 'Sa era ng bigamy, ang ilang mga tao ay may dalawang partner. Ngunit sa ating panahon, ito ay ilegal. Sa halip, ang open relationship ay nagbibigay ng kalayaan upang magkaroon ka ng maraming kaibigan na pwedeng maging partner.';
+                    break;
+                case 'ex-era':
+                    textToSpeak = 'Sa era ng ex, ang mga dating relasyon ay maaaring maging sanhi ng sakit. Ngunit sa open relationship, ikaw ang may kontrol. Ikaw ang magdedesisyon kung sino ang iyong pipiliin at kailan.';
+                    break;
+                case 'open-benefits':
+                    textToSpeak = 'Mga benepisyo ng open relationship: Malaya kang magdesisyon tungkol sa iyong mga kaugnayan, walang pagsisisi sa mga desisyon mo, mas malaking network ng suporta, at mas malaking oportunidad para sa personal na paglago.';
+                    break;
+            }
+            
+            const utterance = new SpeechSynthesisUtterance(textToSpeak);
+            utterance.lang = 'tl-PH'; // Tagalog language
+            
+            currentUtterance = utterance;
+            speechSynthesis.speak(utterance);
+        }
+
+        // Stop speaking when leaving the page
+        window.addEventListener('beforeunload', () => {
+            if (currentUtterance) {
+                speechSynthesis.cancel();
+            }
+        });
+    </script>
+</body>
+</html>
